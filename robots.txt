@@ -46,4 +46,4 @@ Allow: /
 Crawl-delay: 1
 
 # Sitemap
-Sitemap: https://yh.66gm.top/sitemap.xml
+Sitemap: https://yufugame.com/sitemap.xml

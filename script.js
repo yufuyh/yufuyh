@@ -2,8 +2,8 @@
  * 异环助手官网 - 交互脚本
  */
 
-// 固定下载链接
-const DOWNLOAD_URL = 'https://gitee.com/wangfuguiC/yufu-yihuan/releases/download/v1.0.1/YUFU-YIHUANv1.0.1.exe';
+// 永不过期的回退入口。发布 API 仅做增强，失败时仍可进入正式发布页。
+const RELEASES_URL = 'https://gitee.com/wangfuguiC/yufu-yihuan/releases';
 
 // 滚动监听 - 导航高亮
 function initScrollSpy() {
@@ -65,39 +65,37 @@ async function fetchLatestVersion() {
         }
         
         const data = await response.json();
-        const version = data.tag_name; // 例如 "v1.4.3"
-        
-        // 更新页面上的版本显示
-        updateVersion(version);
+        const version = data.tag_name;
+        const downloadUrl = buildDownloadUrl(version);
+        updateRelease(version, downloadUrl);
         
     } catch (error) {
-        console.log('无法获取最新版本，使用默认版本');
-        // 获取失败时使用默认版本（如果 HTML 中有默认值则保留）
+        console.log('无法获取发布信息，保留持续更新文案和正式发布页入口');
     }
 }
 
+// 发布约定：标签 vX.Y.Z 对应安装包 YUFU-YIHUANvX.Y.Z.exe。
+// 由标签自动生成地址，发布新版本后无需修改网站。
+function buildDownloadUrl(version) {
+    if (!/^v\d+(?:\.\d+){2,3}$/.test(version)) {
+        return RELEASES_URL;
+    }
+
+    const encodedVersion = encodeURIComponent(version);
+    const fileName = encodeURIComponent(`YUFU-YIHUAN${version}.exe`);
+    return `${RELEASES_URL}/download/${encodedVersion}/${fileName}`;
+}
+
 // 更新页面版本号
-function updateVersion(version) {
-    // 移除 v 前缀，保持一致性
-    const displayVersion = version.replace(/^v/, '');
-    
-    // 更新 Hero 区域版本
+function updateRelease(version, downloadUrl) {
     const heroVersion = document.getElementById('hero-version');
-    if (heroVersion) {
-        heroVersion.textContent = `${version} 现已发布`;
+    if (heroVersion && version) {
+        heroVersion.textContent = `持续更新 · 最新 ${version}`;
     }
-    
-    // 更新页脚版本
-    const footerVersion = document.getElementById('footer-version');
-    if (footerVersion) {
-        footerVersion.textContent = version;
-    }
-    
-    // 更新页脚下载链接文字
-    const footerLink = document.getElementById('footer-download-link');
-    if (footerLink) {
-        footerLink.innerHTML = `最新版本 ${version}`;
-    }
+
+    document.querySelectorAll('.js-download-link').forEach(link => {
+        link.href = downloadUrl || RELEASES_URL;
+    });
 }
 
 // 动画入场效果

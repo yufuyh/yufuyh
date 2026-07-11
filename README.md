@@ -1,11 +1,16 @@
-# 渔夫异环助手
+# 渔夫异环助手官网
 
-减少重复劳作
+官网：<https://yufugame.com/>
 
-- 点击下载【该链接永远是最新版】：https://gitee.com/wangfuguiC/yufu-yihuan/releases/download/v1.0.1/YUFU-YIHUANv1.0.1.exe
-- 购买充足鱼饵，进入钓鱼，双击运行工具，启动即可
-- 支持自动最强音
-- 支持自动店长特供
-- 支持自动格斗俱乐部
+渔夫异环助手（YUFU助手）是持续更新的 Windows 异环辅助工具，重点提供：
 
-<img width="442" height="952" alt="image" src="https://github.com/user-attachments/assets/3343d270-149d-4ba4-b6c9-a42e21079f14" />
+- 异环自动钓鱼与自动卖鱼
+- 自定义键鼠脚本录制、保存与循环回放
+- 格斗俱乐部自动进入、随机匹配与结果等待
+- 超强音和店长特供辅助功能
+
+最新版始终通过正式发布页获取：
+
+<https://gitee.com/wangfuguiC/yufu-yihuan/releases>
+
+程序可免费下载并重复体验，每次体验 5 分钟；完整使用需激活。
