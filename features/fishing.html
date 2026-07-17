@@ -1,8 +1,128 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>异环自动钓鱼与自动卖鱼 - 渔夫异环助手（YUFU助手）</title><meta name="description" content="渔夫异环助手的异环自动钓鱼功能：自动 A/D 跟鱼、开始下一轮、无鱼恢复，并支持 1920×1080 自动卖鱼。"><meta name="keywords" content="异环自动钓鱼,异环钓鱼助手,渔夫异环助手,YUFU助手,异环自动卖鱼"><meta name="robots" content="index,follow"><link rel="canonical" href="https://yufugame.com/features/fishing.html"><meta property="og:title" content="异环自动钓鱼与自动卖鱼 - YUFU助手"><meta property="og:description" content="自动跟鱼、开始下一轮并支持自动卖鱼。"><meta property="og:url" content="https://yufugame.com/features/fishing.html"><meta property="og:type" content="article"><meta property="og:image" content="https://yufugame.com/preview.png"><link rel="stylesheet" href="../styles.css"></head><body>
-<header class="header"><nav class="nav container"><a href="../index.html" class="logo"><span class="logo-text">渔夫异环助手</span></a><ul class="nav-links"><li><a href="../index.html">首页</a></li><li><a href="scripts.html">脚本</a></li><li><a href="../guide/install.html">教程</a></li><li><a href="../index.html#download">下载</a></li></ul></nav></header>
-<main><section class="hero"><div class="hero-bg"></div><div class="hero-content container"><div class="hero-text"><span class="badge"><span class="badge-dot"></span><span>持续更新</span></span><h1 class="hero-title">异环<span class="gradient-text">自动钓鱼</span></h1><p class="hero-desc">YUFU助手识别钓鱼条并控制 A/D 跟随，自动开始下一轮，还可定时自动卖鱼。</p><div class="hero-buttons"><a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-primary js-download-link">下载最新版</a><a href="../guide/install.html" class="btn btn-secondary">使用教程</a></div></div></div></section>
-<section class="features"><div class="container"><header class="section-header"><h2>异环自动钓鱼能做什么</h2></header><div class="feature-grid"><article class="feature-card"><h3>自动跟鱼</h3><p>通过画面颜色识别鱼与玩家标记的位置，按 A/D 调整方向，并可调节扫描间隔和对准灵敏度。</p></article><article class="feature-card"><h3>自动开始下一轮</h3><p>没有检测到钓鱼状态时，按设定间隔点击并按 F；长时间无鱼时可执行恢复操作。</p></article><article class="feature-card"><h3>定时自动卖鱼</h3><p>可设置 1–120 分钟的卖鱼间隔，卖鱼完成后恢复钓鱼。该能力当前仅支持 1920×1080。</p></article><article class="feature-card"><h3>前台窗口保护</h3><p>只有异环目标窗口处于前台时才执行键鼠控制；切换到其他程序时会停止操作。</p></article></div></div></section>
-<section class="features" style="background:rgba(15,23,42,.4)"><div class="container"><header class="section-header"><h2>使用前确认</h2></header><div class="faq-list"><details class="faq-item"><summary>怎样启动异环自动钓鱼？</summary><p>先进入钓鱼小游戏并手动开始钓鱼，再打开渔夫异环助手的“钓鱼”页签，点击启动或在游戏内按 F12。</p></details><details class="faq-item"><summary>自动卖鱼为什么没有生效？</summary><p>确认游戏为 1920×1080，已勾选自动卖鱼并设置正确间隔。仍有问题请查看<a href="../guide/troubleshooting.html">问题排查</a>。</p></details><details class="faq-item"><summary>是否保证账号安全？</summary><p>不能。任何第三方辅助都无法承诺零风险，请阅读<a href="../guide/safety.html">安全与风险说明</a>后自行判断。</p></details></div></div></section>
-<section class="download"><div class="container"><div class="download-card"><div class="download-info"><h3>渔夫异环助手持续更新</h3><p>免费下载体验，完整使用需激活。</p></div><div class="download-action"><a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-download js-download-link">下载最新版</a></div></div></div></section></main>
-<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 渔夫异环助手（YUFU助手）</p><p><a href="music.html">超强音</a> · <a href="scripts.html">脚本录制</a> · <a href="../guide/install.html">教程</a></p></div></div></footer><script src="../script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>异环自动钓鱼助手 - 自动跟鱼与卖鱼 | 渔夫异环助手</title>
+    <meta name="description" content="渔夫异环助手提供异环自动钓鱼功能，可自动 A/D 跟鱼、开始下一轮、异常恢复，并支持 1920×1080 定时自动卖鱼。查看下载方式、使用步骤和常见问题。">
+    <meta name="keywords" content="异环自动钓鱼,异环自动钓鱼助手,异环钓鱼助手,异环自动卖鱼,渔夫异环助手,YUFU助手">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <link rel="canonical" href="https://yufugame.com/features/fishing.html">
+    <meta property="og:title" content="异环自动钓鱼助手 - 渔夫异环助手">
+    <meta property="og:description" content="自动 A/D 跟鱼、开始下一轮、异常恢复，并支持定时自动卖鱼。">
+    <meta property="og:url" content="https://yufugame.com/features/fishing.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://yufugame.com/preview.png">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="stylesheet" href="../styles.css">
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Article",
+      "headline":"异环自动钓鱼助手：自动跟鱼、下一轮与自动卖鱼",
+      "description":"渔夫异环助手的异环自动钓鱼功能说明、使用步骤、分辨率要求和常见问题。",
+      "url":"https://yufugame.com/features/fishing.html",
+      "mainEntityOfPage":"https://yufugame.com/features/fishing.html",
+      "image":"https://yufugame.com/preview.png",
+      "dateModified":"2026-07-17",
+      "inLanguage":"zh-CN",
+      "author":{"@type":"Person","name":"渔夫"}
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"渔夫异环助手","item":"https://yufugame.com/"},
+        {"@type":"ListItem","position":2,"name":"异环自动钓鱼助手","item":"https://yufugame.com/features/fishing.html"}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"异环自动钓鱼助手怎么使用？","acceptedAnswer":{"@type":"Answer","text":"先进入异环钓鱼小游戏并手动开始钓鱼，再打开渔夫异环助手的钓鱼页签，点击启动或在游戏内按 F12。首次使用建议先观察一个完整流程。"}},
+        {"@type":"Question","name":"异环自动钓鱼支持哪些分辨率？","acceptedAnswer":{"@type":"Answer","text":"自动跟鱼会按当前游戏窗口进行区域缩放；定时自动卖鱼当前要求游戏分辨率为 1920×1080。"}},
+        {"@type":"Question","name":"异环自动卖鱼为什么没有生效？","acceptedAnswer":{"@type":"Answer","text":"请确认游戏为 1920×1080，已勾选自动卖鱼并设置正确间隔，而且异环窗口处于前台。"}},
+        {"@type":"Question","name":"异环自动钓鱼助手可以免费使用吗？","acceptedAnswer":{"@type":"Answer","text":"程序可以免费下载并重复体验，每次体验时长为 5 分钟；完整使用需要激活。"}}
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="../index.html" class="logo"><span class="logo-text">渔夫异环助手</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="scripts.html">脚本</a></li>
+                <li><a href="../guide/install.html">教程</a></li>
+                <li><a href="../index.html#download">下载</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <span class="badge"><span class="badge-dot"></span><span>持续更新</span></span>
+                        <h1 class="hero-title">异环<span class="gradient-text">自动钓鱼助手</span></h1>
+                        <p class="hero-desc">渔夫异环助手通过画面识别控制 A/D 自动跟鱼，自动开始下一轮，并可按设定间隔自动卖鱼，减少重复操作。</p>
+                        <div class="hero-buttons">
+                            <a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-primary js-download-link" rel="noopener">下载最新版</a>
+                            <a href="../guide/install.html" class="btn btn-secondary">查看使用教程</a>
+                        </div>
+                    </div>
+                    <div class="hero-image"><img src="../preview.png" alt="渔夫异环自动钓鱼助手软件界面" width="600" height="400" loading="eager"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <header class="section-header"><h2>异环自动钓鱼能做什么</h2><p>围绕钓鱼小游戏的跟鱼、续钓和卖鱼流程持续优化</p></header>
+                <div class="feature-grid">
+                    <article class="feature-card"><h3>自动 A/D 跟鱼</h3><p>识别钓鱼画面中鱼与玩家标记的位置，控制 A/D 调整方向，并可调节扫描间隔和对准灵敏度。</p></article>
+                    <article class="feature-card"><h3>自动开始下一轮</h3><p>未检测到钓鱼状态时，按设定间隔点击并按 F；长时间没有识别到鱼时可执行恢复操作。</p></article>
+                    <article class="feature-card"><h3>定时自动卖鱼</h3><p>可设置 1–120 分钟的卖鱼间隔，卖鱼完成后恢复钓鱼。该功能当前要求游戏为 1920×1080。</p></article>
+                    <article class="feature-card"><h3>前台窗口保护</h3><p>只有异环目标窗口处于前台时才执行键鼠控制；切换到其他程序时会等待目标窗口恢复。</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" style="background:rgba(15,23,42,.4)">
+            <div class="container">
+                <header class="section-header"><h2>异环自动钓鱼使用步骤</h2><p>首次使用建议先观察一个完整流程，再决定是否长时间运行</p></header>
+                <article class="feature-card" style="margin-bottom:24px"><h3>第一步：下载并打开渔夫异环助手</h3><p>从本站指向的 <a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" rel="noopener">Gitee 正式发布页</a>获取最新版 Windows 程序，启动后选择“钓鱼”页签。</p></article>
+                <article class="feature-card" style="margin-bottom:24px"><h3>第二步：进入异环钓鱼小游戏</h3><p>先在游戏内进入钓鱼小游戏并手动开始一轮钓鱼，保持异环窗口位于前台。</p></article>
+                <article class="feature-card" style="margin-bottom:24px"><h3>第三步：启动自动钓鱼</h3><p>点击钓鱼页签中的启动按钮，或者在游戏内按 F12。再次按 F12 可以暂停，遇到识别问题可先停止再重新启动。</p></article>
+                <article class="feature-card"><h3>第四步：按需要开启自动卖鱼</h3><p>自动卖鱼需要 1920×1080 分辨率。勾选功能并设置间隔后，先短时间测试卖鱼路线是否正常。更多条件参见<a href="../guide/troubleshooting.html">异环助手问题排查</a>。</p></article>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <header class="section-header"><h2>异环自动钓鱼常见问题</h2></header>
+                <div class="faq-list">
+                    <details class="faq-item"><summary>异环自动钓鱼助手怎么使用？</summary><p>先进入异环钓鱼小游戏并手动开始钓鱼，再打开渔夫异环助手的“钓鱼”页签，点击启动或在游戏内按 F12。首次使用建议先观察一个完整流程。</p></details>
+                    <details class="faq-item"><summary>异环自动钓鱼支持哪些分辨率？</summary><p>自动跟鱼会按当前游戏窗口进行区域缩放；定时自动卖鱼当前要求游戏分辨率为 1920×1080。</p></details>
+                    <details class="faq-item"><summary>异环自动卖鱼为什么没有生效？</summary><p>确认游戏为 1920×1080，已勾选自动卖鱼并设置正确间隔，而且异环窗口处于前台。仍有问题请查看<a href="../guide/troubleshooting.html">问题排查</a>。</p></details>
+                    <details class="faq-item"><summary>异环自动钓鱼助手可以免费使用吗？</summary><p>程序可以免费下载并重复体验，每次体验时长为 5 分钟；完整使用需要激活。</p></details>
+                    <details class="faq-item"><summary>使用异环自动钓鱼是否保证账号安全？</summary><p>不能。任何第三方辅助都无法承诺零风险，请阅读<a href="../guide/safety.html">安全与风险说明</a>后自行判断。</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="download">
+            <div class="container"><div class="download-card"><div class="download-info"><h3>下载渔夫异环自动钓鱼助手</h3><p>支持 Windows 7/8/10/11，免费下载体验，完整使用需激活。</p></div><div class="download-action"><a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-download js-download-link" rel="noopener">下载最新版</a></div></div></div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 渔夫异环助手（YUFU助手）</p><p><a href="music.html">超强音</a> · <a href="scripts.html">脚本录制</a> · <a href="../guide/install.html">使用教程</a></p></div></div></footer>
+    <script src="../script.js"></script>
+</body>
+</html>
