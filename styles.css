@@ -92,6 +92,16 @@ img {
     font-weight: 700;
 }
 
+.logo::before {
+    content: "";
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 9px;
+    background: url("assets/logo-192.png") center / cover no-repeat;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+}
+
 .logo-text {
     background: var(--gradient);
     -webkit-background-clip: text;

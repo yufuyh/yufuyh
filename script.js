@@ -90,7 +90,7 @@ function buildDownloadUrl(version) {
 function updateRelease(version, downloadUrl) {
     const heroVersion = document.getElementById('hero-version');
     if (heroVersion && version) {
-        heroVersion.textContent = `持续更新 · 最新 ${version}`;
+        heroVersion.textContent = `更新于 2026年7月20日 · 最新 ${version}`;
     }
 
     document.querySelectorAll('.js-download-link').forEach(link => {
