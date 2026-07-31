@@ -1,6 +1,110 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>异环助手问题排查 - YUFU助手无法识别、F12无响应解决方法</title><meta name="description" content="YUFU助手问题排查手册：解决渔夫异环助手找不到异环窗口、分辨率不符、识别失败、F12 无响应、授权失败和版本检查失败。"><meta name="keywords" content="异环助手打不开,YUFU助手无法识别,异环助手F12无响应,渔夫异环助手问题排查"><meta name="robots" content="index,follow"><link rel="canonical" href="https://yufugame.com/guide/troubleshooting.html"><meta property="og:title" content="YUFU助手问题排查"><meta property="og:description" content="窗口、分辨率、识别、热键、授权和更新问题解决方法。"><meta property="og:url" content="https://yufugame.com/guide/troubleshooting.html"><meta property="og:type" content="article"><meta property="og:image" content="https://yufugame.com/preview.png"><link rel="stylesheet" href="../styles.css"></head><body>
-<header class="header"><nav class="nav container"><a href="../index.html" class="logo"><span class="logo-text">渔夫异环助手</span></a><ul class="nav-links"><li><a href="../index.html">首页</a></li><li><a href="install.html">教程</a></li><li><a href="safety.html">风险说明</a></li><li><a href="../index.html#download">下载</a></li></ul></nav></header><main>
-<section class="hero"><div class="hero-bg"></div><div class="hero-content container"><div class="hero-text"><span class="badge"><span class="badge-dot"></span><span>排错手册</span></span><h1 class="hero-title">YUFU助手<span class="gradient-text">问题排查</span></h1><p class="hero-desc">从窗口、分辨率、前台焦点、授权和版本更新开始逐项检查。</p><div class="hero-buttons"><a href="install.html" class="btn btn-primary">查看使用教程</a><a href="../index.html" class="btn btn-secondary">返回首页</a></div></div></div></section>
-<section class="features"><div class="container"><header class="section-header"><h2>通用运行问题</h2></header><div class="faq-list"><details class="faq-item" open><summary>找不到异环游戏窗口</summary><p>先启动游戏，确认窗口标题包含“异环”或国际版对应标题，再启动助手。游戏与助手的权限级别应一致；如果游戏以管理员身份运行，助手也需以管理员身份运行。</p></details><details class="faq-item"><summary>点击启动后没有操作</summary><p>把异环切回前台。YUFU助手只在目标窗口位于前台时执行键鼠输入；确认当前页签和游戏起始页面匹配。</p></details><details class="faq-item"><summary>F12 没有响应</summary><p>先点击游戏窗口取得焦点，再按 F12。检查是否有录屏、键盘工具或其他程序占用 F12；也可直接使用助手界面的启动、暂停和停止按钮。</p></details><details class="faq-item"><summary>识别位置偏移或点击错误</summary><p>自动卖鱼、超强音、店长特供和格斗俱乐部请使用 1920×1080。关闭可能改变画面的缩放、超分辨率或插帧功能；钓鱼页可使用“测试截图”检查区域。</p></details><details class="faq-item"><summary>切换窗口后助手停止</summary><p>这是保护行为，不是故障。工具等待目标窗口重新回到前台，避免把输入发送到聊天、浏览器或其他程序。</p></details></div></div></section>
-<section class="features" style="background:rgba(15,23,42,.4)"><div class="container"><header class="section-header"><h2>授权与更新问题</h2></header><div class="faq-list"><details class="faq-item"><summary>体验 5 分钟后停止</summary><p>这是未激活状态的正常体验限制，可以再次启动继续体验；需要连续完整使用时请获取并输入有效授权码。</p></details><details class="faq-item"><summary>授权码验证失败</summary><p>检查网络、授权码是否完整以及系统时间是否正确。已更换电脑或授权过期时，请通过工具内“支持&获取激活”联系服务方。</p></details><details class="faq-item"><summary>提示版本检查失败</summary><p>版本检查依赖访问 Gitee。网络不可用时不影响当前程序启动，可稍后通过本站“下载最新版”进入正式发布页手动检查。</p></details><details class="faq-item"><summary>杀毒软件提示或文件被拦截</summary><p>先确认文件来自本站链接指向的正式发布页。第三方工具可能被启发式检测；是否添加白名单应由你在确认来源和风险后自行决定。</p></details></div></div></section>
-<section class="download"><div class="container"><div class="download-card"><div class="download-info"><h3>仍未解决？</h3><p>记录功能页签、游戏分辨率、起始页面和错误提示，再通过工具内支持入口反馈。</p></div><div class="download-action"><a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-download js-download-link">检查最新版</a></div></div></div></section></main><footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 渔夫异环助手（YUFU助手）</p><p><a href="install.html">使用教程</a> · <a href="safety.html">安全与风险</a></p></div></div></footer><script src="../script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>异环助手问题排查 - 钓鱼没反应、缩放错误与激活报错</title>
+    <meta name="description" content="YUFU助手问题排查手册：解决异环自动钓鱼没反应、截图范围不完整、Windows 显示缩放导致识别偏移、跟鱼卡顿、激活网络超时及格斗俱乐部启动问题。">
+    <meta name="keywords" content="异环助手没反应,异环自动钓鱼没反应,YUFU助手激活报错,异环助手缩放,异环助手问题排查">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <link rel="canonical" href="https://yufugame.com/guide/troubleshooting.html">
+    <meta property="og:title" content="YUFU助手问题排查">
+    <meta property="og:description" content="逐项解决截图范围、显示缩放、低帧率、网络激活与格斗俱乐部启动问题。">
+    <meta property="og:url" content="https://yufugame.com/guide/troubleshooting.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://yufugame.com/preview.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../styles.css">
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"为什么异环自动钓鱼没反应或只在部分区域跟鱼？","acceptedAnswer":{"@type":"Answer","text":"在钓鱼条出现时点击测试截图，确认截图完整覆盖钓鱼条。如果只看到局部，请扩大截图区域，并确认异环窗口处于前台。"}},
+        {"@type":"Question","name":"店长特供或格斗俱乐部为什么识别不到？","acceptedAnswer":{"@type":"Answer","text":"将 Windows 显示设置中的布局和缩放调整为 100%，再确认游戏分辨率为 1920×1080。钓鱼已能自适应缩放，但其他功能仍建议采用标准设置。"}},
+        {"@type":"Question","name":"鼠标跟鱼为什么延迟卡顿？","acceptedAnswer":{"@type":"Answer","text":"通常是电脑性能或游戏帧率不足造成的。降低游戏画质，并关闭可能改变画面的超分辨率或插帧设置后重试。"}},
+        {"@type":"Question","name":"激活时出现 HTTPConnectionPool Read timed out 怎么处理？","acceptedAnswer":{"@type":"Answer","text":"先确认网络和系统时间正常，再检查防火墙或安全软件是否阻止 YUFU助手访问授权服务。建议仅为程序添加出站访问许可，不要关闭整个安全软件。"}},
+        {"@type":"Question","name":"格斗俱乐部从什么页面启动？","acceptedAnswer":{"@type":"Answer","text":"启动前将游戏停留在正常游戏界面，使用 1920×1080 和 100% 显示缩放，再启动格斗俱乐部功能。"}}
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="../index.html" class="logo"><span class="logo-text">渔夫异环助手</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="install.html">教程</a></li>
+                <li><a href="safety.html">风险说明</a></li>
+                <li><a href="../index.html#download">下载</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content container">
+                <div class="hero-text">
+                    <span class="badge"><span class="badge-dot"></span><time datetime="2026-07-29">2026年7月29日更新</time></span>
+                    <h1 class="hero-title">YUFU助手<br><span class="gradient-text">问题排查手册</span></h1>
+                    <p class="hero-desc">大多数识别问题来自截图范围、Windows 显示缩放、游戏分辨率、前台焦点或电脑帧率。请按顺序逐项检查。</p>
+                    <div class="hero-buttons"><a href="install.html" class="btn btn-primary">查看使用教程</a><a href="../features/fishing.html" class="btn btn-secondary">自动钓鱼教程</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <header class="section-header"><h2>先检查这个设置</h2><p>可以解决钓鱼以外大多数识别偏移、点击错误和找不到页面的问题</p></header>
+                <div class="help-note"><strong>Windows 显示缩放：</strong>右键桌面 → 显示设置 → 布局和缩放，将缩放设为 100%；随后确认游戏分辨率仍为 1920×1080。钓鱼已支持自适应分辨率和缩放，但自动卖鱼、店长特供、超强音和格斗俱乐部仍建议使用这组标准设置。</div>
+                <div class="faq-list">
+                    <details class="faq-item" open><summary>钓鱼没有反应，或者只在部分区域跟鱼</summary><p>等待钓鱼条出现后，点击工具上的“测试截图”。正常截图应完整包含居中的钓鱼条；如果只看到局部或完全看不到，请扩大截图区域，区域略大一些也可以。最后确认异环窗口位于前台。</p></details>
+                    <details class="faq-item"><summary>店长特供检测不到，或格斗无法准确进入</summary><p>先把 Windows 显示缩放调整为 100%，再确认游戏分辨率为 1920×1080，并进入该功能要求的起始页面。显示缩放调整后，游戏分辨率可能发生变化，需要重新确认。</p></details>
+                    <details class="faq-item"><summary>识别位置偏移或点击到错误位置</summary><p>关闭可能改变画面比例或像素位置的超分辨率、插帧和画面缩放功能。其他辅助功能建议使用 1920×1080 窗口模式。</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" style="background:rgba(15,23,42,.4)">
+            <div class="container">
+                <header class="section-header"><h2>运行与性能问题</h2></header>
+                <div class="faq-list">
+                    <details class="faq-item"><summary>鼠标跟鱼不灵活，感觉延迟卡顿</summary><p>通常是电脑性能较低或游戏帧率不足造成的，无独立显卡的电脑更容易出现。降低游戏画质，减少后台程序，并关闭可能增加负载的插帧或超分辨率后再尝试。</p></details>
+                    <details class="faq-item"><summary>点击启动后完全没有操作</summary><p>点击回异环游戏窗口，确保游戏位于前台。YUFU助手离开目标窗口后会保护性等待，避免把键鼠输入发送到其他程序。</p></details>
+                    <details class="faq-item"><summary>找不到异环游戏窗口</summary><p>先启动游戏，再启动助手。确认窗口标题正常，并确保游戏与助手权限级别一致；如果游戏以管理员身份运行，助手也需要使用相同权限。</p></details>
+                    <details class="faq-item"><summary>F12 没有响应</summary><p>先点击游戏窗口取得焦点，再按 F12。检查录屏、键盘管理或其他工具是否占用 F12；也可以直接使用助手界面的启动、暂停和停止按钮。</p></details>
+                    <details class="faq-item"><summary>格斗俱乐部应该从哪里启动？</summary><p>启动前把游戏停留在正常游戏界面，使用 1920×1080 和 100% 显示缩放，再启动格斗俱乐部功能。性能较低的设备需要给页面切换和退出留出更多时间。</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <header class="section-header"><h2>激活、更新与安全软件</h2></header>
+                <div class="faq-list">
+                    <details class="faq-item"><summary>出现 HTTPConnectionPool / Read timed out 激活报错</summary><p>这表示授权服务连接超时。先确认网络连接、系统时间和 DNS 正常，再检查 Windows 防火墙、Windows Defender、360 或火绒是否阻止 YUFU助手访问授权服务。建议仅为 YUFU助手添加必要的出站网络许可，不要关闭整个安全软件。</p></details>
+                    <details class="faq-item"><summary>体验 5 分钟后停止</summary><p>这是未激活状态的正常体验限制。需要连续完整使用时，可通过工具内“支持&获取激活”获取并输入有效授权。</p></details>
+                    <details class="faq-item"><summary>提示版本检查失败</summary><p>版本检查依赖访问 Gitee。网络暂时不可用时不影响已安装版本启动，可稍后通过本站“下载最新版”进入正式发布页手动检查。</p></details>
+                    <details class="faq-item"><summary>杀毒软件提示或文件被拦截</summary><p>先确认文件来自本站指向的 Gitee 正式发布源。第三方自动化工具可能触发启发式检测；是否放行应由你在确认文件来源和风险后自行判断。</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="download">
+            <div class="container">
+                <div class="download-card">
+                    <div class="download-info">
+                        <h3>仍未解决？</h3>
+                        <p class="support-line">反馈前请准备：功能页签、游戏分辨率、Windows 显示缩放、起始页面、测试截图结果和完整错误提示。</p>
+                        <p class="support-line"><strong>BUG 反馈微信：dddtidy</strong></p>
+                    </div>
+                    <div class="download-action"><a href="https://gitee.com/wangfuguiC/yufu-yihuan/releases" class="btn btn-download js-download-link" rel="noopener">检查最新版</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 渔夫异环助手（YUFU助手）</p><p><a href="install.html">使用教程</a> · <a href="safety.html">安全与风险</a></p></div></div></footer>
+    <script src="../script.js"></script>
+</body>
+</html>

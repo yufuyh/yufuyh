@@ -5,28 +5,50 @@
 // 永不过期的回退入口。发布 API 仅做增强，失败时仍可进入正式发布页。
 const RELEASES_URL = 'https://gitee.com/wangfuguiC/yufu-yihuan/releases';
 
-// 滚动监听 - 导航高亮
-function initScrollSpy() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    
-    window.addEventListener('scroll', () => {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
+// 所有页面统一返回首页对应模块，普通用户无需在多个子页面间来回跳转。
+function initNavigation() {
+    const nav = document.querySelector('.nav');
+    const navLinks = nav?.querySelector('.nav-links');
+    if (!nav || !navLinks) return;
+
+    const scriptElement = document.querySelector('script[src$="script.js"]');
+    const scriptSource = scriptElement?.getAttribute('src') || '';
+    const basePath = scriptSource.startsWith('../') ? '../' : '';
+    const items = [
+        ['自动钓鱼', 'fishing'],
+        ['脚本录制', 'scripts'],
+        ['超强音', 'music'],
+        ['店长特供', 'shop'],
+        ['格斗俱乐部', 'fight'],
+        ['使用帮助', 'guide'],
+        ['下载', 'download']
+    ];
+
+    navLinks.id = 'site-navigation';
+    navLinks.innerHTML = items.map(([label, sectionId]) => {
+        const href = basePath ? `${basePath}index.html#${sectionId}` : `#${sectionId}`;
+        return `<li><a href="${href}">${label}</a></li>`;
+    }).join('');
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        const linkUrl = new URL(link.href, window.location.href);
+        if (linkUrl.pathname === window.location.pathname && linkUrl.hash === window.location.hash && linkUrl.hash) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'location');
+        }
     });
+
+    let menuButton = nav.querySelector('.mobile-menu-btn');
+    if (!menuButton) {
+        menuButton = document.createElement('button');
+        menuButton.className = 'mobile-menu-btn';
+        menuButton.type = 'button';
+        menuButton.innerHTML = '<span></span><span></span><span></span>';
+        nav.appendChild(menuButton);
+    }
+    menuButton.setAttribute('aria-label', '打开菜单');
+    menuButton.setAttribute('aria-controls', navLinks.id);
+    menuButton.setAttribute('aria-expanded', 'false');
 }
 
 // 移动端菜单
@@ -37,15 +59,29 @@ function initMobileMenu() {
     if (!menuBtn || !navLinks) return;
     
     menuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('mobile-open');
-        menuBtn.classList.toggle('active');
+        const isOpen = navLinks.classList.toggle('mobile-open');
+        menuBtn.classList.toggle('active', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
     });
     
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('mobile-open');
             menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', '打开菜单');
         });
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navLinks.classList.contains('mobile-open')) {
+            navLinks.classList.remove('mobile-open');
+            menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', '打开菜单');
+            menuBtn.focus();
+        }
     });
 }
 
@@ -67,7 +103,7 @@ async function fetchLatestVersion() {
         const data = await response.json();
         const version = data.tag_name;
         const downloadUrl = buildDownloadUrl(version);
-        updateRelease(version, downloadUrl);
+        updateRelease(version, downloadUrl, data.created_at);
         
     } catch (error) {
         console.log('无法获取发布信息，保留持续更新文案和正式发布页入口');
@@ -87,10 +123,31 @@ function buildDownloadUrl(version) {
 }
 
 // 更新页面版本号
-function updateRelease(version, downloadUrl) {
+function updateRelease(version, downloadUrl, createdAt) {
     const heroVersion = document.getElementById('hero-version');
     if (heroVersion && version) {
-        heroVersion.textContent = `更新于 2026年7月20日 · 最新 ${version}`;
+        const releaseDate = createdAt ? new Date(createdAt) : null;
+        const validDate = releaseDate && !Number.isNaN(releaseDate.getTime());
+
+        if (validDate) {
+            const displayFormatter = new Intl.DateTimeFormat('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const isoFormatter = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+            const dateText = displayFormatter.format(releaseDate);
+            heroVersion.dateTime = isoFormatter.format(releaseDate);
+            heroVersion.textContent = `最新 ${version} · 发布于 ${dateText}`;
+        } else {
+            heroVersion.textContent = `持续更新 · 最新 ${version}`;
+        }
     }
 
     document.querySelectorAll('.js-download-link').forEach(link => {
@@ -142,13 +199,27 @@ function initFAQ() {
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
                 target.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
                 });
+                history.replaceState(null, '', href);
+
+                if (this.closest('.nav-links')) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        const isCurrent = link === this;
+                        link.classList.toggle('active', isCurrent);
+                        if (isCurrent) {
+                            link.setAttribute('aria-current', 'location');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                }
             }
         });
     });
@@ -156,7 +227,7 @@ function initSmoothScroll() {
 
 // 页面加载完成
 document.addEventListener('DOMContentLoaded', () => {
-    initScrollSpy();
+    initNavigation();
     initMobileMenu();
     initScrollAnimations();
     initFAQ();
