@@ -17,6 +17,7 @@ function initNavigation() {
     const items = [
         ['自动钓鱼', 'fishing'],
         ['脚本录制', 'scripts'],
+        ['闪避辅助', 'dodge'],
         ['超强音', 'music'],
         ['店长特供', 'shop'],
         ['格斗俱乐部', 'fight'],

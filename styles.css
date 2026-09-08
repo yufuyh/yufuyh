@@ -445,14 +445,14 @@ img {
 
 .core-feature-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
 .core-feature-card {
-    padding: 40px 36px;
+    padding: 32px 26px;
     border-color: rgba(99, 102, 241, 0.24);
     background: linear-gradient(145deg, rgba(99, 102, 241, 0.12), var(--bg-card) 45%);
 }
@@ -997,4 +997,16 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.15);
+}
+
+/* 闪避辅助的操作提示，与功能介绍区分。 */
+.core-feature-card .dodge-tip {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-left: 3px solid #fbbf24;
+    border-radius: 6px;
+    background: rgba(251, 191, 36, 0.08);
+    color: #fcd34d;
+    font-size: 0.9rem;
+    line-height: 1.8;
 }
