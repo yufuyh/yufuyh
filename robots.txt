@@ -1,4 +1,4 @@
-# robots.txt for 异环助手
+# robots.txt for 渔夫游戏助手
 # Allow all standard search bots
 
 User-agent: *

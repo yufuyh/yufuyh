@@ -5,7 +5,7 @@
 // 永不过期的回退入口。发布 API 仅做增强，失败时仍可进入正式发布页。
 const RELEASES_URL = 'https://gitee.com/wangfuguiC/yufu-yihuan/releases';
 
-// 所有页面统一返回首页对应模块，普通用户无需在多个子页面间来回跳转。
+// 旧功能页与教程页的模块导航仍指向异环，返回首页可切换游戏。
 function initNavigation() {
     const nav = document.querySelector('.nav');
     const navLinks = nav?.querySelector('.nav-links');
@@ -15,6 +15,7 @@ function initNavigation() {
     const scriptSource = scriptElement?.getAttribute('src') || '';
     const basePath = scriptSource.startsWith('../') ? '../' : '';
     const items = [
+        ['返回首页', 'home'],
         ['自动钓鱼', 'fishing'],
         ['脚本录制', 'scripts'],
         ['闪避辅助', 'dodge'],
@@ -27,7 +28,7 @@ function initNavigation() {
 
     navLinks.id = 'site-navigation';
     navLinks.innerHTML = items.map(([label, sectionId]) => {
-        const href = basePath ? `${basePath}index.html#${sectionId}` : `#${sectionId}`;
+        const href = sectionId === 'home' ? basePath + 'index.html' : (basePath ? '../yihuan.html#' : '#') + sectionId;
         return `<li><a href="${href}">${label}</a></li>`;
     }).join('');
 
